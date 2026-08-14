@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Crete Packlist 🌴</title>
+<style>
+:root{
+  --bg:#fff9f2; --card:#fff; --ink:#263238; --muted:#748086; --line:#ece5dc;
+  --sea:#66cdd3; --pink:#f5a7c8; --sun:#f6c66c; --green:#8bd3a8; --purple:#aa96e8;
+  --shadow:0 12px 28px rgba(38,50,56,.09);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;font-family:Inter, ui-rounded, system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:var(--ink);background:
+  radial-gradient(circle at 10% 0%,rgba(102,205,211,.24),transparent 28%),
+  radial-gradient(circle at 96% 5%,rgba(245,167,200,.20),transparent 24%),
+  var(--bg);
+}
+.wrap{max-width:1040px;margin:0 auto;padding:26px 16px 70px}
+.hero{
+  background:linear-gradient(135deg,#c7f2f3,#93dfe3 44%,#ffd9e9);
+  border-radius:30px;padding:26px;box-shadow:var(--shadow);position:relative;overflow:hidden
+}
+.hero:after{content:"🌴  ✈️  🌊  📚  🎴";position:absolute;right:20px;top:14px;font-size:33px;opacity:.18;transform:rotate(-4deg)}
+h1{margin:0 0 6px;font-size:clamp(35px,6vw,65px);letter-spacing:-2px}
+.sub{margin:0 0 16px;color:#456068}
+.stats{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:10px}
+.stat{background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.8);border-radius:17px;padding:13px 15px}
+.stat b{display:block;font-size:22px}.stat span{font-size:12px;color:#607176}
+.progressOuter{height:27px;border-radius:999px;background:rgba(255,255,255,.58);border:2px solid rgba(255,255,255,.95);overflow:hidden;margin-top:14px}
+.progressInner{height:100%;width:0;background:linear-gradient(90deg,#4cbef5,#9e89eb,#f59ac2,#f5c06a);border-radius:999px;transition:.4s;display:flex;justify-content:flex-end;align-items:center;padding-right:9px;font-weight:850}
+.reward{margin-top:9px;font-weight:800;font-size:14px}
+.toolbar{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0 14px}
+button{font:inherit;cursor:pointer}
+.btn,.filter{border:0;border-radius:13px;padding:10px 13px;font-weight:750}
+.btn{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.filter{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.filter.active{background:#263238;color:#fff}
+.danger{background:#fff1f1;color:#a24242;border-color:#ffd2d2}
+.section{margin:14px 0;background:var(--card);border-radius:21px;box-shadow:var(--shadow);overflow:hidden}
+.sectionHead{width:100%;border:0;background:#fff;color:var(--ink);padding:17px 18px;display:flex;align-items:center;justify-content:space-between;text-align:left}
+.title{font-size:19px;font-weight:850}.meta{font-size:12px;color:var(--muted);margin-top:3px}
+.sectionBar{height:6px;background:#f2eee8}.sectionBar div{height:100%;background:linear-gradient(90deg,var(--sea),var(--pink));transition:.3s}
+.items{padding:8px 10px 13px}
+.item{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:11px 8px;border-bottom:1px solid #f2eee8;border-radius:12px}
+.item:last-child{border-bottom:none}.item:hover{background:#fffaf5}.item.done .label{text-decoration:line-through;color:#9ca4a7}
+.check{appearance:none;width:25px;height:25px;border:2px solid #adb7ba;border-radius:8px;background:#fff;display:grid;place-items:center}
+.check:checked{background:linear-gradient(135deg,var(--sea),var(--pink));border-color:transparent}.check:checked:after{content:"✓";color:#fff;font-weight:900}
+.label{font-weight:650}.note{display:block;color:var(--muted);font-size:12px;font-weight:500;margin-top:2px}
+.actions{display:flex;align-items:center;gap:5px}
+.pill{font-size:10px;border-radius:999px;padding:4px 7px;background:#f4f0eb;color:#6f7578;white-space:nowrap}
+.must{background:#ffe7e7;color:#a34343}.nice{background:#fff0d5;color:#91670e}.buy{background:#e8f7e9;color:#38734a}
+.iconBtn{border:0;background:transparent;font-size:16px;padding:4px 5px;color:#a96d6d}
+.weightBtn{border:0;background:#f4f1ed;color:#687174;border-radius:999px;padding:5px 7px;font-size:10px}
+.addBox,.miniPanel{margin-top:20px;border-radius:21px;padding:17px;box-shadow:var(--shadow)}
+.addBox{background:#263238;color:#fff}.miniPanel{background:#fff}
+.addBox h3,.miniPanel h3{margin:0 0 11px}
+.addGrid{display:grid;grid-template-columns:1.5fr 1fr .9fr .7fr auto;gap:8px}
+input,select{width:100%;border:1px solid #e6e0d9;border-radius:11px;padding:11px 12px;font:inherit;background:#fff;color:#263238}
+.addBox input,.addBox select{border:0}
+.small{font-size:12px;color:var(--muted)}.addBox .small{color:#cbd4d7;margin-top:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.achievement{display:flex;gap:8px;flex-wrap:wrap}
+.badge{padding:8px 10px;border-radius:999px;background:#f5f1ec;color:#8c9699;font-size:12px;font-weight:750}
+.badge.on{background:#e6f8ea;color:#38754b}
+.canvasWrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+#weightChart{width:150px;height:150px}
+.legend{font-size:13px;line-height:1.7}
+.hidden{display:none!important}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#263238;color:white;padding:10px 15px;border-radius:999px;font-weight:750;opacity:0;transition:.22s;z-index:40;box-shadow:var(--shadow)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}.confetti i{position:absolute;top:-18px;width:9px;height:15px;border-radius:2px;animation:fall 1.25s linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(760deg);opacity:.2}}
+.modal{position:fixed;inset:0;background:rgba(28,38,42,.35);display:grid;place-items:center;z-index:60;padding:18px}
+.modalCard{width:min(500px,100%);background:#fff;border-radius:20px;padding:18px;box-shadow:var(--shadow)}
+.modalCard h3{margin-top:0}.modalActions{display:flex;justify-content:flex-end;gap:8px;margin-top:13px}
+@media(max-width:760px){
+ .stats{grid-template-columns:1fr 1fr}.stats .stat:first-child{grid-column:1/-1}
+ .addGrid{grid-template-columns:1fr 1fr}.addGrid input:first-child{grid-column:1/-1}.addGrid button{grid-column:1/-1}
+ .grid2{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <h1>🌴 Crete Packlist</h1>
+    <p class="sub">Eine Liste, die dein Gehirn belohnt statt bedroht.</p>
+    <div class="stats">
+      <div class="stat"><b id="pct">0%</b><span>Packfortschritt</span></div>
+      <div class="stat"><b id="count">0/0</b><span>erledigt</span></div>
+      <div class="stat"><b id="weight">2.0 kg</b><span>grob geschätztes Gewicht</span></div>
+      <div class="stat"><b>20 kg</b><span>Kofferlimit</span></div>
+    </div>
+    <div class="progressOuter"><div id="progressBar" class="progressInner"></div></div>
+    <div id="reward" class="reward">Ein Haken reicht für den Anfang.</div>
+  </section>
+
+  <div class="toolbar">
+    <button class="filter active" data-filter="all">Alles</button>
+    <button class="filter" data-filter="open">Nur offen</button>
+    <button class="filter" data-filter="must">Muss mit</button>
+    <button class="filter" data-filter="buy">Noch besorgen</button>
+    <button class="btn" id="expand">Alle öffnen</button>
+    <button class="btn" id="collapse">Alle schließen</button>
+    <button class="btn" id="restore">Gelöschte Dinge</button>
+  </div>
+
+  <main id="sections"></main>
+
+  <section class="addBox">
+    <h3>➕ Eigenen Eintrag hinzufügen</h3>
+    <div class="addGrid">
+      <input id="newItem" placeholder="z. B. Bedside Pouch, Schlafshirt, Buch Nr. 4 …">
+      <select id="newCategory"></select>
+      <select id="newPriority">
+        <option value="normal">normal</option>
+        <option value="must">Muss mit</option>
+        <option value="nice">Nice to have</option>
+        <option value="buy">Noch besorgen</option>
+      </select>
+      <input id="newWeight" type="number" min="0" step="0.01" placeholder="kg">
+      <button class="btn" id="addBtn">Hinzufügen</button>
+    </div>
+    <div class="small">Eigene Einträge, Gewichte, gelöschte Dinge und Fortschritt werden lokal gespeichert. Die Gewichte sind bewusst nur Näherungswerte.</div>
+  </section>
+
+  <div class="grid2">
+    <section class="miniPanel">
+      <h3>⚖️ Koffergewicht</h3>
+      <div class="canvasWrap">
+        <canvas id="weightChart" width="150" height="150"></canvas>
+        <div class="legend">
+          <div><b id="wUsed">0.0 kg</b> eingetragen</div>
+          <div><b id="wFree">20.0 kg</b> bis 20 kg</div>
+          <div class="small">Viele Dinge sind jetzt grob vorgeschätzt. Per ⚖️ kannst du jedes Gewicht anpassen; Bücher sind mit deinen ca. 2 kg angesetzt.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="miniPanel">
+      <h3>🏆 Achievements</h3>
+      <div class="achievement">
+        <span class="badge" data-ach="25">25% · gestartet</span>
+        <span class="badge" data-ach="50">50% · halb geschafft</span>
+        <span class="badge" data-ach="75">75% · fast fertig</span>
+        <span class="badge" data-ach="90">90% · Endspurt</span>
+        <span class="badge" data-ach="100">100% · Kreta</span>
+      </div>
+    </section>
+  </div>
+
+  <section class="miniPanel">
+    <h3>🛍️ Noch besorgen</h3>
+    <p class="small">Alle Einträge mit dem Status „Noch besorgen“ landen hier automatisch.</p>
+    <div id="shoppingSummary"></div>
+  </section>
+</div>
+
+<div id="modalRoot"></div>
+<div id="confetti" class="confetti"></div>
+<div id="toast" class="toast"></div>
+
+<script>
+const sections = [
+ {id:"flight", icon:"✈️", title:"Dokumente & Flug", items:[
+  ["Personalausweis / Reisepass","must"],["Portemonnaie + Karten","must"],["Bargeld","normal"],["Krankenkassenkarte","must"],
+  ["Flug-/Buchungsunterlagen offline","must"],["Schlüssel","must"],["Handy","must"],["Kopfhörer","normal"],
+  ["Powerbank","normal","Je nach Modell stark unterschiedlich",0.25],["Leere Trinkflasche fürs Handgepäck","normal"],["Snacks für den Flug","normal"]
+ ]},
+ {id:"daywear", icon:"☀️", title:"Kleidung – tagsüber", items:[
+  ["5 leichte Tops / T-Shirts","normal","Für 10 Tage mit Wiederholen / ggf. einmal auswaschen",0.65],["3 Shorts","normal","Reicht gut für Strand + Alltag",0.75],["1 leichter Rock","nice","Optional, wenn du ihn wirklich kombinierst",0.25],
+  ["1 leichte lange Hose","normal","Für abends, Wind oder mehr Bedeckung",0.35],["2 Sommerkleider","normal","Einfaches Komplett-Outfit ohne Kombinieren",0.55],["1 luftige Bluse / Overshirt","normal","Auch als Sonnenschutz über Bikini/Top",0.25]
+ ]},
+ {id:"evening", icon:"🌙", title:"Kleidung – abends & Taufe", items:[
+  ["2 schönere Oberteile","normal","Für Abendessen / Ausgehen",0.30],["1 zusätzliches Abend-Outfit","normal","Nur falls es nicht ohnehin aus deinen anderen Teilen entsteht",0.45],["1 Taufe-Outfit komplett","must","Am besten zuhause einmal komplett anprobieren",0.60],
+  ["Passender BH / Unterwäsche fürs Taufe-Outfit","must","Separat denken, damit genau diese Kombi nicht fehlt",0.12],["1 leichte Schicht für abends / Klimaanlage","normal","Cardigan, dünne Jacke o. Ä.",0.35]
+ ]},
+ {id:"basics", icon:"🩲", title:"Unterwäsche & Schlafen", items:[
+  ["12× Unterwäsche","must","10 Tage + 2 Reserve",0.35],["3–4× BHs / Bralettes","normal","inkl. passendem Modell für die Taufe, falls möglich",0.30],["6× Paar Socken","normal","Sneaker-Tage + Reserve; bei viel Sandalen brauchst du nicht 10 Paar",0.30],["2× Schlafshirt","normal","Bei Hitze angenehm, einmal wechseln zu können",0.25],
+  ["2× Schlafshorts / leichte Schlafhose","normal","Für 10 warme Nächte",0.25],["1 Wäschebeutel","normal","Für getragene Sachen",0.08]
+ ]},
+ {id:"shoes", icon:"👟", title:"Schuhe", items:[
+  ["1× bequeme Sneaker","must","Am besten beim Flug tragen",0.75],["1× Sandalen","normal","Alltag / Strand / abends",0.40],["1× Schuhe für Taufe / abends","normal","Nur wenn Sandalen dafür nicht funktionieren",0.50],["1× Wasserschuhe","must","Für steinige Strände und spontane Meer-Missionen",0.35]
+ ]},
+ {id:"beach", icon:"🌊", title:"Strand", items:[
+  ["3× Bikinis / Badeanzüge","must","Einer trocknet, einer wird getragen, einer Reserve",0.45],["1× Beach-Cover-up","normal","Mehr brauchst du wahrscheinlich nicht",0.25],["1× UV-Shirt / UV-Oberteil","must","Für längere Strandtage",0.20],
+  ["1× Cap / Sonnenhut","must","Am Flugtag tragen spart Platz",0.12],["1× Sonnenbrille","must","Mit Etui rechnen",0.10],["1× Strandtasche","normal","Leicht / faltbar ist ideal",0.25],["1× Wetbag / Beutel für nasse Sachen","normal","Sehr praktisch für Rückfahrt vom Strand",0.08],
+  ["1× Mikrofaserhandtuch, falls Unterkunft keine Strandtücher stellt","nice","Sonst zuhause lassen",0.30],["Haarklammer / Scrunchie","normal"]
+ ]},
+ {id:"sun", icon:"🧴", title:"Sonnenschutz", items:[
+  ["SPF 50 Körper","must"],["Gesichts-SPF / Anthelios","must"],["Lippenpflege mit SPF","must"],
+  ["Sonnenschutz für Scheitel / Kopfhaut","must"],["After-Sun / beruhigende Bodypflege","normal"],["UV-Kleidung","must"]
+ ]},
+ {id:"bath", icon:"🚿", title:"Bad", items:[
+  ["Zahnbürste","must","",0.03],["Zahnpasta","must","Reisegröße reicht meist",0.10],["Zahnseide","normal"],["Duschgel","normal","Reisegröße / umfüllen",0.12],["Deo","must","",0.10],
+  ["Rasierer","normal","",0.05],["Bodylotion","normal","Kleine Menge / Reisegröße",0.15],["Periodenprodukte","must"],["Taschentücher","normal"],
+  ["Desinfektionsgel","normal"],["Nagelfeile / kleines Grooming-Set","nice"]
+ ]},
+ {id:"hair", icon:"💇‍♀️", title:"Haare", items:[
+  ["Shampoo","normal","Reisegröße / umfüllen",0.12],["Conditioner / Maske","normal","Reisegröße / umfüllen",0.12],["Leave-in","normal"],["Olaplex No. 6","normal"],
+  ["Color Wow Mousse","nice"],["Kérastase 8H Serum","nice"],["Texturspray / Haltprodukt","nice"],["Bürste / Kamm","must","",0.12],
+  ["Haargummis","must"],["Scrunchies","normal"],["Claw Clip","normal"],["Socken für Overnight Curls","normal"],["Stylingtool / Föhn falls wirklich gebraucht","nice"]
+ ]},
+ {id:"skin", icon:"🫧", title:"Skincare", items:[
+  ["Make-up/SPF-Entferner","must"],["Sanfter Cleanser","must"],["C4 Milky Toner","normal"],["Glycerin Serum","normal"],
+  ["Barrier-/Feuchtigkeitscreme","must"],["Azelainsäure, wenn Haut ruhig ist","nice"]
+ ]},
+ {id:"makeup", icon:"💄", title:"Make-up", items:[
+  ["Concealer","normal"],["Puder","normal"],["Bronzer / Kontur","normal"],["Blush","normal"],["Highlighter","nice"],
+  ["1 Lidschattenpalette","normal"],["Mascara","normal"],["Eyeliner / Kajal","nice"],["Augenbrauenprodukt","normal"],
+  ["1–2 Lippenprodukte","normal"],["Lippenpflege","must"],["Ausgewählte Pinsel","normal"],["Beauty Sponge","nice"],["Pinzette","normal"]
+ ]},
+ {id:"camera", icon:"📸", title:"Kamera", items:[
+  ["Olympus Mju II","must","",0.135],["Film in der Kamera","must"],["Zusätzliche Filme","normal","Grob für 3–4 Rollen geschätzt",0.12],["Ersatzbatterie","normal"],
+  ["Kameratasche","normal"],["Reinigungstuch","normal"],["Filme im Handgepäck","must"]
+ ]},
+ {id:"tech", icon:"🔌", title:"Technik", items:[
+  ["Handy-Ladekabel","must"],["Smart-Ring-Ladekabel","normal"],["Kopfhörer-Ladekabel","normal"],["Powerbank-Kabel","normal"],
+  ["USB-Netzteil / Mehrfachstecker","must","",0.15],["Offline-Downloads: Filme / Podcasts / Musik","nice"]
+ ]},
+ {id:"health", icon:"💊", title:"Apotheke", items:[
+  ["Persönliche Medikamente","must"],["Schmerzmittel","must"],["Pflaster","normal"],["Blasenpflaster","normal"],
+  ["Etwas gegen Durchfall","must"],["Elektrolyte","normal"],["Mückenschutz","must"],["After-Bite","normal"],["Mittel gegen Reiseübelkeit falls nötig","nice"]
+ ]},
+ {id:"comfort", icon:"🛏️", title:"Zimmer & Komfort", items:[
+  ["Bedside Pouch / Bett-Organizer","nice","Für Handy, Lippenpflege, Ohrstöpsel etc.",0.20],["1× Schlafmaske","normal","Klein und nützlich",0.04],["Ohrstöpsel","normal","1 kleines Set reicht",0.02],
+  ["Kleine Stofftasche / faltbarer Beutel","normal"],["Mini-Wäscheklammern / Clips","nice"],["Zip-Beutel / kleine Organizer","normal"],["Feuchttücher","normal"]
+ ]},
+ {id:"fun", icon:"📚", title:"Bücher & Spiele", items:[
+  ["Bücher – aktuell ca. 2 kg","normal","Gewicht bereits eingerechnet. Das ist ein erstaunlich großer Teil des Koffers 😭",2.0],
+  ["Cabo","normal","Klein, urlaubstauglich, darf mit",0.18],["Dobble","normal","Dose ggf. relativ schwer für den Inhalt",0.20],["Kindle / E-Reader falls mitgenommen","nice"],["Journal","normal","Nur eins – kein Urlaubs-Schreibwarenladen",0.35],["Lieblingsstift","normal"],
+  ["Kleines Häkelprojekt","nice","Nur ein konkretes Projekt + benötigtes Garn",0.30]
+ ]},
+ {id:"carryon", icon:"🎒", title:"Handgepäck", items:[
+  ["Dokumente","must"],["Wertsachen","must"],["Medikamente","must"],["Kamera + Filme","must"],["1× Unterwäsche","normal"],
+  ["1 leichtes Wechseloutfit","normal"],["Bikini","normal"],["SPF","must"],["Wichtige Ladekabel","normal"],["Buch / Unterhaltung","normal"],["Powerbank","normal","Je nach Modell stark unterschiedlich",0.25]
+ ]},
+ {id:"morning", icon:"⏰", title:"Am Abflugmorgen", items:[
+  ["Handy vom Ladegerät nehmen","must"],["Powerbank einpacken","must"],["Ladekabel einpacken","must"],["Smart-Ring-Ladegerät einpacken","normal"],
+  ["Zahnbürste einpacken","must"],["Skincare einpacken, die morgens noch benutzt wurde","normal"],["Kühlschrank / Müll kurz checken","normal"],
+  ["Fenster schließen","must"],["Wasserhähne / Geräte checken","normal"],["Schlüssel","must"],["Ausweis","must"]
+ ]},
+ {id:"shopping", icon:"🛍️", title:"Noch besorgen", items:[
+  ["Reisegrößen nachfüllen","buy"],["Genug SPF für 10 Tage prüfen","buy"]
+ ]}
+];
+
+let state=JSON.parse(localStorage.getItem("cretePackV2")||"{}");
+state.checked ||= {};
+state.custom ||= [];
+state.collapsed ||= {};
+state.hidden ||= {};
+state.weights ||= {};
+let filter="all";
+
+const secEl=document.getElementById("sections");
+const cat=document.getElementById("newCategory");
+sections.forEach(s=>{const o=document.createElement("option");o.value=s.id;o.textContent=`${s.icon} ${s.title}`;cat.appendChild(o);});
+const save=()=>localStorage.setItem("cretePackV2",JSON.stringify(state));
+
+function baseId(s,label){return `base:${s}:${label}`}
+function customId(id){return `custom:${id}`}
+function itemsFor(sectionId){
+  const s=sections.find(x=>x.id===sectionId);
+  const b=s.items.map(it=>({id:baseId(sectionId,it[0]),section:sectionId,label:it[0],priority:it[1]||"normal",note:it[2]||"",baseWeight:it[3]||0,custom:false}));
+  const c=state.custom.filter(x=>x.section===sectionId).map(x=>({...x,id:customId(x.uid),custom:true,baseWeight:x.weight||0}));
+  return [...b,...c].filter(x=>!state.hidden[x.id]);
+}
+function allItems(){return sections.flatMap(s=>itemsFor(s.id))}
+function itemWeight(i){return Number(state.weights[i.id] ?? i.baseWeight ?? 0)}
+function pass(i){
+  if(filter==="open") return !state.checked[i.id];
+  if(filter==="must") return i.priority==="must";
+  if(filter==="buy") return i.priority==="buy";
+  return true;
+}
+function reward(p){
+  if(p===100)return "🏆 Fertig. Koffer zu. Kreta an.";
+  if(p>=90)return "🌺 Endspurt. Jetzt kommen nur noch die typischen letzten Sachen.";
+  if(p>=75)return "✨ 75%+. Dein Gehirn darf aufhören zu behaupten, du hättest noch nichts gemacht.";
+  if(p>=50)return "🎉 Halb geschafft.";
+  if(p>=25)return "🌊 Das ist jetzt offiziell Packen und nicht mehr nur darüber nachdenken.";
+  return p>0?"✓ Ein paar Haken drin. Läuft.":"Ein Haken reicht für den Anfang.";
+}
+function render(){
+  secEl.innerHTML="";
+  sections.forEach(s=>{
+    const all=itemsFor(s.id), visible=all.filter(pass);
+    if(filter!=="all" && !visible.length)return;
+    const done=all.filter(i=>state.checked[i.id]).length;
+    const pct=all.length?Math.round(done/all.length*100):0;
+    const box=document.createElement("section");box.className="section";
+    box.innerHTML=`<button class="sectionHead">
+      <div><div class="title">${s.icon} ${s.title}</div><div class="meta">${done}/${all.length} erledigt · ${pct}%</div></div>
+      <div>${state.collapsed[s.id]?"＋":"−"}</div></button>
+      <div class="sectionBar"><div style="width:${pct}%"></div></div>
+      <div class="items ${state.collapsed[s.id]?"hidden":""}"></div>`;
+    secEl.appendChild(box);
+    box.querySelector(".sectionHead").onclick=()=>{state.collapsed[s.id]=!state.collapsed[s.id];save();render()};
+    const list=box.querySelector(".items");
+    visible.forEach(i=>{
+      const row=document.createElement("div");row.className="item "+(state.checked[i.id]?"done":"");
+      const pt=i.priority==="must"?"MUSS":i.priority==="nice"?"NICE":i.priority==="buy"?"BESORGEN":"";
+      const pc=i.priority==="must"?"must":i.priority==="nice"?"nice":i.priority==="buy"?"buy":"";
+      const w=itemWeight(i);
+      row.innerHTML=`<input class="check" type="checkbox" ${state.checked[i.id]?"checked":""}>
+       <div class="label">${i.label}${i.note?`<span class="note">${i.note}</span>`:""}</div>
+       <div class="actions">
+         ${w>0?`<button class="weightBtn" title="Gewicht ändern">⚖️ ${w.toFixed(2)} kg</button>`:`<button class="weightBtn" title="Gewicht ergänzen">⚖️</button>`}
+         ${pt?`<span class="pill ${pc}">${pt}</span>`:""}
+         <button class="iconBtn" title="Aus Liste löschen">🗑</button>
+       </div>`;
+      row.querySelector(".check").onchange=e=>{state.checked[i.id]=e.target.checked;save();render();stats(e.target.checked);if(e.target.checked)toast(["✓ erledigt","✨ nice","🌴 weiter geht’s","🎉 item weg"][Math.floor(Math.random()*4)])};
+      row.querySelector(".iconBtn").onclick=()=>{state.hidden[i.id]=true;delete state.checked[i.id];save();render();stats();toast("Aus der Liste entfernt.");};
+      row.querySelector(".weightBtn").onclick=()=>openWeight(i);
+      list.appendChild(row);
+    });
+  });
+  stats();shopping();
+}
+function stats(conf=false){
+  const items=allItems(); const done=items.filter(i=>state.checked[i.id]).length; const p=items.length?Math.round(done/items.length*100):0;
+  document.getElementById("pct").textContent=p+"%";document.getElementById("count").textContent=`${done}/${items.length}`;
+  const bar=document.getElementById("progressBar");bar.style.width=p+"%";bar.textContent=p>=12?p+"%":"";
+  document.getElementById("reward").textContent=reward(p);
+  document.querySelectorAll(".badge").forEach(b=>b.classList.toggle("on",p>=Number(b.dataset.ach)));
+  const w=items.reduce((a,i)=>a+itemWeight(i),0);
+  document.getElementById("weight").textContent=w.toFixed(1)+" kg";document.getElementById("wUsed").textContent=w.toFixed(1)+" kg";
+  document.getElementById("wFree").textContent=Math.max(0,20-w).toFixed(1)+" kg";
+  drawWeight(w);
+  if(conf)confetti(p===100?120:28);
+}
+function shopping(){
+  const buy=allItems().filter(i=>i.priority==="buy");
+  const el=document.getElementById("shoppingSummary");
+  el.innerHTML=buy.length?buy.map(i=>`<div class="item"><span>${state.checked[i.id]?"✓":"•"}</span><div class="label">${i.label}</div><span class="small">${state.checked[i.id]?"erledigt":"offen"}</span></div>`).join(""):'<div class="small">Aktuell nichts eingetragen.</div>';
+}
+document.querySelectorAll(".filter").forEach(b=>b.onclick=()=>{document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");filter=b.dataset.filter;render()});
+document.getElementById("expand").onclick=()=>{sections.forEach(s=>state.collapsed[s.id]=false);save();render()};
+document.getElementById("collapse").onclick=()=>{sections.forEach(s=>state.collapsed[s.id]=true);save();render()};
+document.getElementById("restore").onclick=openRestore;
+
+function add(){
+ const label=document.getElementById("newItem").value.trim(); if(!label)return toast("Erst etwas eintippen.");
+ const uid=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));
+ const weight=Number(document.getElementById("newWeight").value)||0;
+ state.custom.push({uid,section:cat.value,label,priority:document.getElementById("newPriority").value,weight,note:""});
+ document.getElementById("newItem").value="";document.getElementById("newWeight").value="";
+ state.collapsed[cat.value]=false;save();render();toast("Hinzugefügt.");
+}
+document.getElementById("addBtn").onclick=add;
+document.getElementById("newItem").onkeydown=e=>{if(e.key==="Enter")add()};
+
+function openWeight(i){
+ const root=document.getElementById("modalRoot");
+ root.innerHTML=`<div class="modal"><div class="modalCard"><h3>⚖️ Gewicht</h3><p>${i.label}</p>
+ <input id="modalWeight" type="number" min="0" step="0.01" value="${itemWeight(i)||""}" placeholder="kg, z. B. 0.35">
+ <div class="modalActions"><button class="btn" id="cancelM">Abbrechen</button><button class="btn" id="saveM">Speichern</button></div></div></div>`;
+ document.getElementById("cancelM").onclick=()=>root.innerHTML="";
+ document.getElementById("saveM").onclick=()=>{state.weights[i.id]=Number(document.getElementById("modalWeight").value)||0;save();root.innerHTML="";render();toast("Gewicht gespeichert.")};
+}
+function openRestore(){
+ const hiddenIds=Object.keys(state.hidden).filter(k=>state.hidden[k]);
+ const root=document.getElementById("modalRoot");
+ const labels=hiddenIds.map(id=>{
+   let label=id.startsWith("base:")?id.split(":").slice(2).join(":"):(state.custom.find(c=>customId(c.uid)===id)?.label||"Eintrag");
+   return `<label style="display:flex;gap:10px;align-items:center;padding:8px 0"><input type="checkbox" value="${encodeURIComponent(id)}"> ${label}</label>`
+ }).join("");
+ root.innerHTML=`<div class="modal"><div class="modalCard"><h3>Gelöschte Dinge</h3>${hiddenIds.length?labels:'<p class="small">Nichts gelöscht.</p>'}
+ <div class="modalActions"><button class="btn" id="cancelR">Schließen</button>${hiddenIds.length?'<button class="btn" id="restoreR">Ausgewählte wiederherstellen</button>':''}</div></div></div>`;
+ document.getElementById("cancelR").onclick=()=>root.innerHTML="";
+ if(hiddenIds.length)document.getElementById("restoreR").onclick=()=>{root.querySelectorAll('input[type="checkbox"]:checked').forEach(c=>delete state.hidden[decodeURIComponent(c.value)]);save();root.innerHTML="";render();toast("Wiederhergestellt.")};
+}
+function drawWeight(w){
+ const c=document.getElementById("weightChart"),ctx=c.getContext("2d"),cx=75,cy=75,r=58;
+ ctx.clearRect(0,0,150,150);
+ ctx.lineWidth=16;ctx.lineCap="round";
+ ctx.beginPath();ctx.strokeStyle="#eee8e1";ctx.arc(cx,cy,r,0,Math.PI*2);ctx.stroke();
+ ctx.beginPath();ctx.strokeStyle=w>20?"#e47f7f":"#66cdd3";ctx.arc(cx,cy,r,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.min(w/20,1));ctx.stroke();
+ ctx.fillStyle="#263238";ctx.font="700 17px system-ui";ctx.textAlign="center";ctx.fillText(w.toFixed(1)+" kg",cx,72);
+ ctx.font="12px system-ui";ctx.fillStyle="#748086";ctx.fillText("von 20 kg",cx,91);
+}
+function confetti(n){
+ const box=document.getElementById("confetti"),cols=["#66cdd3","#f5a7c8","#f6c66c","#8bd3a8","#aa96e8"];
+ for(let k=0;k<n;k++){const e=document.createElement("i");e.style.left=Math.random()*100+"vw";e.style.background=cols[Math.floor(Math.random()*cols.length)];e.style.animationDelay=Math.random()*.15+"s";box.appendChild(e);setTimeout(()=>e.remove(),1500)}
+}
+let tt;function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),1400)}
+render();
+</script>
+</body>
+</html>
